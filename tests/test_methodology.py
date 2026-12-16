@@ -457,6 +457,26 @@ class QuestionTests(Base):
                 fn(d)
                 self.bad(d)
 
+    def test_question_on_declared_fact(self):
+        """Prova cieca 1, tema 2: si può chiedere la prova di una lacuna DICHIARATO, non di una scelta dichiarata."""
+        d = copy.deepcopy(PARTIAL)
+        self.assertEqual(d["rows"][1]["data"]["gap_id"]["status"], "DICHIARATO")
+        self.assertEqual(d["questions"][2]["resolves"], "R2/gap_id")
+        self.ok(d)
+        d["questions"][1] = q("R2/gap_id", "Q2", "Hai anche il registro delle prove di ripristino?")
+        self.bad(d, "già oggetto")
+        for field in ("responsabile", "costo", "scadenza"):
+            with self.subTest(field):
+                d = copy.deepcopy(PARTIAL)
+                d["questions"][2] = q(f"R1/{field}" if field != "costo" else "R2/costo", "Q3", "Puoi incollare il verbale con la sua data?")
+                self.bad(d)
+        d = copy.deepcopy(PARTIAL)
+        d["questions"][2] = q("R1/responsabile", "Q3", "Puoi incollare il verbale che nomina il responsabile, con la sua data?")
+        self.bad(d, "prova di un fatto DICHIARATO")
+        d = copy.deepcopy(PARTIAL)
+        d["questions"][2] = q("R2/azione", "Q3", "Puoi confermare l'azione proposta per la seconda lacuna?")
+        self.bad(d)
+
     def test_minimum_questions_on_open_essentials(self):
         d = copy.deepcopy(PARTIAL)
         d["questions"] = [q("R1/costo")]

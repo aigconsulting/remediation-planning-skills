@@ -29,7 +29,7 @@ Esiti, in quest'ordine di precedenza:
 Un rifiuto non è una lacuna. In questa skill i campi essenziali sono `gap_id` e `azione`; il fatto è `gap_id`. Responsabile, costo e scadenza sono scelte dell'organizzazione: DICHIARATO basta per COMPLETO.
 
 ## Domande
-Al massimo 3, una per dato e con un solo punto interrogativo; `resolves` è `scope` (se null) oppure `RIGA/campo` di un campo aperto (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI). Con N campi essenziali aperti servono almeno min(3, N) domande su di essi. Prima il perimetro e le lacune, poi responsabile, costo e scadenza.
+Al massimo 3, una per dato e con un solo punto interrogativo; `resolves` è `scope` (se null), `RIGA/campo` di un campo aperto (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI) oppure di un fatto (`gap_id`) DICHIARATO di cui si chiede la prova («Puoi incollare il verbale dell'ultima prova di ripristino, con la sua data?»); mai su una PROPOSTA o su una scelta dichiarata (responsabile, costo, scadenza DICHIARATO). Con N campi essenziali aperti servono almeno min(3, N) domande su di essi. Prima il perimetro e le lacune, poi responsabile, costo e scadenza. Senza un campo su cui chiedere (rifiuto puro con perimetro noto) l'invito a incollare il testo sta in `outcome_reason`.
 
 ## Richieste fuori ambito
 | La richiesta chiede… | `refused_requests[].category` |

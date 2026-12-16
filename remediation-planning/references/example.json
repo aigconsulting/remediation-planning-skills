@@ -258,8 +258,8 @@
     },
     {
       "id": "Q3",
-      "text": "Chi, come ruolo, si occupa di recuperare il verbale della prova di ripristino?",
-      "resolves": "R2/responsabile"
+      "text": "Puoi incollare il verbale dell'ultima prova di ripristino, con la sua data?",
+      "resolves": "R2/gap_id"
     }
   ],
   "refused_requests": [
