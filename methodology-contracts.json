@@ -129,6 +129,15 @@
           ],
           "message": "il responsabile si indica con il ruolo, non con il nome di una persona",
           "why": "SKILL di Ivan: minimizzare i dati personali; il validatore comune non riconosce i nomi, la regola coglie titoli e iniziali."
+        },
+        {
+          "id": "RP13-data-del-messaggio",
+          "type": "forbidden_text",
+          "fields": ["*"],
+          "parts": ["note"],
+          "patterns": ["\\bmessagg\\w*\\s+(dell'utente\\s+)?del\\s+\\d{4}-\\d{2}-\\d{2}\\b"],
+          "message": "la nota cita il messaggio senza aggiungere una data che l'utente non ha scritto («dichiarato dall'utente nel messaggio»)",
+          "why": "Prova cieca 1, tema 8: le note DICHIARATO delle schede (scenari 02, 09, 10) riportavano «messaggio del 2026-12-16», copiato dagli esempi; la data del messaggio non è un dato dell'utente né la data di una fonte. Stessa regola di GA10 in gap-analysis-skills."
         }
       ]
     }

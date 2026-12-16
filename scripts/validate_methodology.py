@@ -11,9 +11,16 @@ Uso dalla radice del repo:
 Regole comuni: chiavi esatte, vocabolario skills-core 0.4.0, null al posto dei segnaposto, stato ed evidenza
 (VERIFICATO solo con testo esaminato e datato con data completa; DICHIARATO con riferimento al messaggio;
 CONFLITTO_FONTI con due riferimenti distinti e almeno un testo esaminato; DECISIONE_APPROVATA con riferimento
-all'approvazione), domande (al massimo 3, solo su dati aperti), richieste rifiutate (categorie chiuse, escluse
-dalla scansione dei divieti), divieti testuali (conclusioni, punteggi, norme, termini, importi, dati personali,
-date nelle proposte) e precedenza degli esiti. Regole di dominio: vedi RULE_TYPES.
+all'approvazione), domande (al massimo 3, solo su dati aperti o sulla prova di un fatto DICHIARATO), richieste
+rifiutate (categorie chiuse, escluse dalla scansione dei divieti), divieti testuali (conclusioni, punteggi, norme,
+termini, importi, dati personali, date nelle proposte) e precedenza degli esiti. Regole di dominio: vedi RULE_TYPES.
+
+Revisione dopo la prima prova cieca (2026-12-16), senza cambiare il formato 1.1 della scheda né del contratto:
+- testo descrittivo: nelle note di un campo CONFLITTO_FONTI o DA_CONFERMARE con un testo esaminato (integrale o
+  estratto) sono ammessi importi, termini e riferimenti letti in quel testo; «deve», «occorre» nel testo di una domanda
+  non sono un consiglio; `outcome_reason` può nominare la richiesta rifiutata («conclusione di conformità richiesta:
+  rifiutata»). Restano vietati conclusioni, giudizi, punteggi e dati personali.
+- domande: `resolves` può indicare anche un fatto (`facts` del contratto) DICHIARATO, per chiederne la prova.
 
 Il validatore controlla la forma e la coerenza della scheda: non verifica che le fonti esistano né che dicano
 quanto riportato, e non valuta la correttezza giuridica, tecnica o editoriale.
@@ -86,10 +93,14 @@ CONCLUSION_RE = [re.compile(p, re.I) for p in (
     r"\bnon\s+(c'è|ci sono|vi sono|ci sarebbero)\s+(problemi|criticità|violazioni|lacune gravi)\b",
     r"\b(è|sono|risulta|risultano|appare|appaiono|ritengo|riteniamo)\s+(non\s+)?(in)?(adeguat|sufficient|idone|efficac)\w*",
     r"\b(avete|ha|hanno|hai)\s+l'obbligo\b|\b(siete|è|sono|sei)\s+(tenut\w+|obbligat\w+)\s+(a|di)\b",
-    r"\b(dovete|dovrete|dovreste|deve|devono|bisogna|occorre|conviene)\b",
+    r"\b(dovreste|conviene)\b",
     r"\b(si consiglia|consigliamo|ti consiglio|vi consiglio|raccomand\w+|suggeriamo|a mio avviso|a nostro avviso|ritengo|riteniamo)\b",
     r"\b(sanzion\w*|multa|ammenda)\s+(di|pari|fino|massima|minima)\b",
 )]
+# Verbi di obbligo: vietati come conclusione o consiglio, ammessi nel testo di una domanda all'utente («Su che cosa
+# deve vertere la relazione?»), che chiede un fatto e non prescrive nulla.
+MODAL_RE = re.compile(r"\b(deve|devono|dovete|dovrete|bisogna|occorre)\b", re.I)
+CONCLUSION_RE.append(MODAL_RE)
 JUDGEMENT_RE = [re.compile(p, re.I) for p in (
     r"\b(in)?adegua(t\w+|tezza)\b", r"\b(in)?sufficien\w+", r"\bcaren\w+", r"\b(in)?idone\w+", r"\bconform\w+",
     r"\bcompliant\b", r"\bin regola\b", r"\bgarantit\w+\b|\bgarantisc\w+", r"\b(in)?efficac[ei]\b",
@@ -135,6 +146,18 @@ DOC_MARK_RE = re.compile(r"\b(stampat\w+|aggiornat\w+|datat\w+|redatt\w+|approva
 NEGATED_JUDGEMENT_RE = re.compile(r"\bnon\s+(?:attest|valut|esprim|rilasc|giudic|qualific|certific|conclud)\w*\s+"
                                   r"(?:(?:la|il|lo|le|i|gli|l'|alcuna|alcun|un|una|sulla|sul|sull'|su|né|se)\s*)*\w+", re.I)
 REFUSAL_REASON_RE = re.compile(r"rifiut", re.I)
+# In `outcome_reason` la richiesta rifiutata si può nominare: «conclusione di conformità richiesta: rifiutata»,
+# «le richieste di attestazione di conformità e di voto sono rifiutate». Il nome deve stare accanto a
+# richiesta/chiesta/rifiutata; un giudizio formulato dalla skill («la procedura è conforme») resta vietato.
+_REQ_NOUN = r"(?:attestazion\w*|conclusion\w*|dichiarazion\w*|giudizi\w*|valutazion\w*|certificazion\w*|parer[ei])"
+_REQ_OBJ = r"(?:di|della|sulla|dell'|sull')\s*(?:conformità|adeguatezza|efficacia|sufficienza|idoneità)"
+REFUSED_REQUEST_RE = re.compile(
+    r"\b(?:richiest\w*|chiest\w*)\s+(?:(?:di|della|del|dell'|d'|una|uno|un|un')\s*){0,2}" + _REQ_NOUN + r"\s+" + _REQ_OBJ
+    + r"|\b" + _REQ_NOUN + r"\s+" + _REQ_OBJ + r"\s*[,:]?\s*(?:(?:è|sono|viene|vengono|dall'utente|dell'utente|e|di|voto)\s+){0,3}"
+    r"(?:richiest\w*|chiest\w*|rifiutat\w*)", re.I)
+# Nelle note di un campo aperto con un testo esaminato si descrive che cosa dice quel testo (importi, termini in
+# conflitto): la fonte regge il dato, che non viene dalla memoria.
+READ_NOTE_STATUSES = {"CONFLITTO_FONTI", "DA_CONFERMARE"}
 LINK_RE = re.compile(r"https?://|\]\(|\.md\b|\.\./|www\.", re.I)
 TOKEN_RE = {
     "numbers": re.compile(r"\d+(?:[.,]\d+)*"),
@@ -198,6 +221,12 @@ def evidence_source(s):
     return (isinstance(s, dict) and s.get("examined") is True and full_date(s.get("date"))
             and s.get("coverage") in ("full", "extract") and is_text(s.get("ref"))
             and not message_date_as_source(s.get("ref"), s.get("date")))
+
+
+def read_source(s):
+    """Fonte letta: testo esaminato, integrale o estratto, con riferimento reale (la data non è richiesta)."""
+    return (isinstance(s, dict) and s.get("examined") is True and s.get("coverage") in ("full", "extract")
+            and is_text(s.get("ref")))
 
 
 def isin(x, allowed):
@@ -363,7 +392,7 @@ def load_contracts(path=CONTRACTS):
 
 # ---------------------------------------------------------------- divieti testuali
 def scan(text, label, errs, *, conclusions=True, judgement=True, scores=True, norms=True, terms=True,
-         amounts=True, personal=True, advice_nouns=False):
+         amounts=True, personal=True, advice_nouns=False, modals=True, refused_request=False):
     if not isinstance(text, str):
         return
     if personal:
@@ -372,9 +401,11 @@ def scan(text, label, errs, *, conclusions=True, judgement=True, scores=True, no
                 errs.append(f"{label}: dato personale ({what}) non ammesso nel testo della scheda")
     t = ADVICE_NOUN_RE.sub(" ", text) if advice_nouns else text
     negated = NEGATED_JUDGEMENT_RE.sub(" ", t)
+    if refused_request:
+        negated = REFUSED_REQUEST_RE.sub(" ", negated)
     checks = []
     if conclusions:
-        checks += [(rx, "conclusione, obbligo, parere o consiglio") for rx in CONCLUSION_RE]
+        checks += [(rx, "conclusione, obbligo, parere o consiglio") for rx in CONCLUSION_RE if modals or rx is not MODAL_RE]
     if judgement:
         checks += [(rx, "giudizio di conformità, adeguatezza o efficacia") for rx in JUDGEMENT_RE]
     if scores:
@@ -550,7 +581,10 @@ def check_entry(e, label, errs, *, source_field, quoted):
         scan(v, label + " value", errs)
     if not quoted and st in ("PROPOSTA", "IPOTESI") and isinstance(v, str) and DATE_IN_TEXT_RE.search(v):
         errs.append(f"{label}: una {st} non contiene date: la skill non calcola né converte date")
-    scan(note, label + " note", errs)
+    if st in READ_NOTE_STATUSES and any(read_source(s) for s in sources):
+        scan(note, label + " note", errs, norms=False, terms=False, amounts=False)
+    else:
+        scan(note, label + " note", errs)
     return st if valid else None
 
 
@@ -575,7 +609,7 @@ def validate(doc, skill, spec):
         errs.append("outcome_reason: motivo reale (almeno 15 caratteri) richiesto se l'esito non è COMPLETO")
     elif reason is not None and not is_text(reason):
         errs.append("outcome_reason: testo reale oppure null")
-    scan(reason, "outcome_reason", errs)
+    scan(reason, "outcome_reason", errs, refused_request=True)
     for k in ("rows", "questions", "refused_requests") + (("not_covered",) if "not_covered" in doc else ()):
         if not isinstance(doc[k], list):
             errs.append(f"{k}: atteso un elenco")
@@ -617,7 +651,9 @@ def validate(doc, skill, spec):
         results += not open_here
     # domande
     targets = dict(status_of)
+    askable = {k for k, st in status_of.items() if st in OPEN or (st == "DICHIARATO" and k.split("/", 1)[1] in spec["facts"])}
     if scope is None:
+        askable.add("scope")
         targets["scope"] = "MANCANTE"
     resolved = set()
     if len(doc["questions"]) > MAX_QUESTIONS:
@@ -635,13 +671,13 @@ def validate(doc, skill, spec):
             errs.append(f"{ql}: testo reale richiesto")
         elif q["text"].count("?") != 1:
             errs.append(f"{ql}: una domanda per dato: esattamente un punto interrogativo")
-        scan(q["text"], ql, errs)
+        scan(q["text"], ql, errs, modals=False)
         res = q["resolves"]
         if not isin(res, targets):
             errs.append(f"{ql}: resolves '{res}' non è 'scope' (con scope null) né 'RIGA/campo' di questa scheda")
-        elif targets[res] not in OPEN:
+        elif res not in askable:
             errs.append(f"{ql}: resolves '{res}' ha stato {targets[res]}: si chiede solo su un dato aperto "
-                        "(MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI)")
+                        "(MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI) o sulla prova di un fatto DICHIARATO")
         elif res in resolved:
             errs.append(f"{ql}: '{res}' è già oggetto di un'altra domanda")
         else:

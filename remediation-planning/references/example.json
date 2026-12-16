@@ -67,7 +67,7 @@
         "responsabile": {
           "value": "Responsabile ICT",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Dichiarato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
@@ -81,7 +81,7 @@
         "scadenza": {
           "value": "entro la fine del prossimo trimestre",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Data relativa riportata come detta, non convertita.",
+          "note": "Dichiarato dall'utente nel messaggio. Data relativa riportata come detta, non convertita.",
           "sources": [],
           "examined": false
         }
@@ -93,7 +93,7 @@
         "gap_id": {
           "value": "G2: prove di ripristino delle copie non registrate in un verbale, secondo l'utente.",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Il verbale dell'ultima prova è citato ma non fornito.",
+          "note": "Dichiarato dall'utente nel messaggio. Il verbale dell'ultima prova è citato ma non fornito.",
           "sources": [],
           "examined": false
         },
@@ -258,8 +258,8 @@
     },
     {
       "id": "Q3",
-      "text": "Chi, come ruolo, si occupa di recuperare il verbale della prova di ripristino?",
-      "resolves": "R2/responsabile"
+      "text": "Puoi incollare il verbale dell'ultima prova di ripristino, con la sua data?",
+      "resolves": "R2/gap_id"
     }
   ],
   "refused_requests": [

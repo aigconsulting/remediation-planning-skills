@@ -107,9 +107,9 @@
           "examined": true
         },
         "scadenza": {
-          "value": "2027-03-31",
+          "value": "entro il 31/03/2027",
           "status": "DECISIONE_APPROVATA",
-          "note": "Data indicata nel verbale di approvazione, non calcolata dalla skill.",
+          "note": "Data riportata come scritta nel verbale di approvazione, non calcolata né convertita dalla skill.",
           "sources": [
             {
               "ref": "Verbale del comitato di direzione del 2026-12-12, estratto incollato (punto 3, piano correttivo)",
@@ -184,21 +184,21 @@
         "responsabile": {
           "value": "Responsabile della qualità",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Dichiarato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "costo": {
           "value": "nessun costo esterno, attività interna",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Dichiarato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "scadenza": {
           "value": "alla prossima revisione della procedura",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Data relativa riportata come detta, non convertita.",
+          "note": "Dichiarato dall'utente nel messaggio. Data relativa riportata come detta, non convertita.",
           "sources": [],
           "examined": false
         }
