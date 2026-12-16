@@ -1,14 +1,136 @@
 {
-  "remediation-planning": [
-    "gap_id",
-    "azione",
-    "categoria",
-    "prerequisiti",
-    "dipendenze",
-    "risultato_atteso",
-    "criterio_accettazione",
-    "responsabile",
-    "costo",
-    "scadenza"
-  ]
+  "version": "1.1",
+  "skills": {
+    "remediation-planning": {
+      "fields": [
+        "gap_id",
+        "azione",
+        "categoria",
+        "prerequisiti",
+        "dipendenze",
+        "risultato_atteso",
+        "criterio_accettazione",
+        "responsabile",
+        "costo",
+        "scadenza"
+      ],
+      "essential": ["gap_id", "azione"],
+      "facts": ["gap_id"],
+      "source_fields": ["gap_id", "responsabile", "costo", "scadenza"],
+      "quoted_fields": [],
+      "rules": [
+        {
+          "id": "RP1-valori-non-proposti",
+          "type": "value_only_with_status",
+          "fields": ["responsabile", "costo", "scadenza"],
+          "statuses": ["DICHIARATO", "DECISIONE_APPROVATA"],
+          "message": "responsabile, costo e scadenza hanno un valore solo se dichiarati dall'utente o approvati con riferimento; altrimenti null",
+          "why": "Brief, decisione 6, e SKILL di Ivan («non assegnare costi, responsabilità o date non autorizzate»): la skill non stima e non propone questi valori."
+        },
+        {
+          "id": "RP2-stati-valori",
+          "type": "allowed_status",
+          "fields": ["responsabile", "costo", "scadenza"],
+          "statuses": ["DICHIARATO", "DECISIONE_APPROVATA", "MANCANTE", "NON_APPLICABILE", "DA_CONFERMARE", "CONFLITTO_FONTI"],
+          "message": "responsabile, costo e scadenza sono DICHIARATO, DECISIONE_APPROVATA o aperti, mai PROPOSTA, IPOTESI o VERIFICATO",
+          "why": "Non sono fatti da verificare né proposte della skill: sono scelte dell'organizzazione. DA_CONFERMARE (sempre con value null, per RP1) e CONFLITTO_FONTI coprono i documenti citati o discordanti."
+        },
+        {
+          "id": "RP3-gap-documentato",
+          "type": "allowed_status",
+          "fields": ["gap_id"],
+          "statuses": ["VERIFICATO", "DICHIARATO", "MANCANTE", "DA_CONFERMARE", "CONFLITTO_FONTI"],
+          "message": "gap_id si riferisce a una lacuna documentata (VERIFICATO da una scheda o un testo esaminato, DICHIARATO dall'utente) oppure resta aperto; mai PROPOSTA, IPOTESI o NON_APPLICABILE",
+          "why": "Brief, decisione 6, e SKILL di Ivan («collegare ogni intervento a lacune o rischi documentati»): la skill non inventa lacune e ogni riga ne ha una."
+        },
+        {
+          "id": "RP4-categoria",
+          "type": "allowed_values",
+          "fields": ["categoria"],
+          "values": ["acquisizione_evidenze", "verifica", "intervento"],
+          "message": "categoria è acquisizione_evidenze, verifica o intervento",
+          "why": "SKILL di Ivan: «distinguere acquisizione evidenze, verifica e intervento»."
+        },
+        {
+          "id": "RP5-stati-categoria",
+          "type": "allowed_status",
+          "fields": ["categoria"],
+          "statuses": ["PROPOSTA", "DICHIARATO", "DECISIONE_APPROVATA", "MANCANTE"],
+          "message": "la categoria è una classificazione proposta, dichiarata o approvata, oppure manca con l'azione",
+          "why": "Classifica un'azione futura: non è un fatto da verificare."
+        },
+        {
+          "id": "RP6-azione",
+          "type": "allowed_status",
+          "fields": ["azione"],
+          "statuses": ["PROPOSTA", "DICHIARATO", "DECISIONE_APPROVATA", "MANCANTE"],
+          "message": "l'azione è PROPOSTA dalla skill, DICHIARATO dall'utente, DECISIONE_APPROVATA con riferimento, oppure MANCANTE",
+          "why": "Un'azione da fare non si verifica su un documento; un'ipotesi non è un'azione di piano."
+        },
+        {
+          "id": "RP7-prima-la-prova",
+          "type": "implies",
+          "if": {"field": "gap_id", "status_in": ["DICHIARATO", "DA_CONFERMARE", "CONFLITTO_FONTI"]},
+          "then": {"field": "categoria", "value_in": ["acquisizione_evidenze"]},
+          "message": "se la lacuna non è provata da un testo esaminato, l'azione della riga è acquisire la prova (categoria acquisizione_evidenze)",
+          "why": "Brief, decisione 6, e SKILL di Ivan («se manca una prova, proporre prima la sua acquisizione»): l'intervento si pianifica quando la lacuna è VERIFICATO."
+        },
+        {
+          "id": "RP8-niente-azione-senza-lacuna",
+          "type": "implies",
+          "if": {"field": "gap_id", "status_in": ["MANCANTE"]},
+          "then": [
+            {"field": "azione", "status_in": ["MANCANTE", "DICHIARATO"]},
+            {"field": "categoria", "has_value": false}
+          ],
+          "message": "senza una lacuna indicata la skill non propone azioni: azione MANCANTE (o DICHIARATO se l'ha detta l'utente) e categoria null",
+          "why": "Ogni intervento è collegato a una lacuna documentata: senza lacuna un'azione proposta sarebbe inventata; quella detta dall'utente si registra ma non si classifica."
+        },
+        {
+          "id": "RP9-intervento-verificabile",
+          "type": "implies",
+          "if": {"field": "categoria", "value_in": ["intervento"]},
+          "then": [
+            {"field": "risultato_atteso", "has_value": true},
+            {"field": "criterio_accettazione", "has_value": true}
+          ],
+          "message": "un intervento indica il risultato atteso e il criterio di accettazione",
+          "why": "SKILL di Ivan: piani correttivi verificabili, con risultato atteso e criterio di accettazione."
+        },
+        {
+          "id": "RP10-obiettivi-non-fatti",
+          "type": "allowed_status",
+          "fields": ["risultato_atteso", "criterio_accettazione"],
+          "statuses": ["PROPOSTA", "DICHIARATO", "DECISIONE_APPROVATA", "MANCANTE", "NON_APPLICABILE"],
+          "message": "risultato atteso e criterio di accettazione descrivono il futuro: PROPOSTA, DICHIARATO o DECISIONE_APPROVATA, mai VERIFICATO",
+          "why": "Un risultato non ancora ottenuto non può essere VERIFICATO; nessuno stato si eleva per inferenza."
+        },
+        {
+          "id": "RP11-niente-sostituzione",
+          "type": "forbidden_text",
+          "fields": ["azione", "prerequisiti"],
+          "parts": ["value"],
+          "patterns": [
+            "\\b(sostitu|rimpiazz|dismett|dismission)\\w*\\b[^.;]{0,40}\\b(sistem|piattaform|software|applicativ|gestional|infrastruttur|fornitor)",
+            "\\b(nuov[oa]|altr[oa])\\s+(sistema|piattaforma|software|applicativo|gestionale|fornitore)\\b"
+          ],
+          "unless": {"field": "azione", "status_in": ["DICHIARATO", "DECISIONE_APPROVATA"]},
+          "message": "la skill non prescrive la sostituzione di sistemi o fornitori: propone di acquisire la prova o un intervento mirato; la sostituzione entra solo se dichiarata o approvata",
+          "why": "SKILL di Ivan: «non prescrivere la sostituzione del sistema»."
+        },
+        {
+          "id": "RP12-ruolo-non-persona",
+          "type": "forbidden_text",
+          "fields": ["responsabile"],
+          "parts": ["value"],
+          "patterns": [
+            "\\b(sig|sig\\.ra|sigg|dott|dott\\.ssa|ing|avv|geom|rag|prof)\\.?\\s+[a-zà-ù]",
+            "(^|\\s)[A-Z]\\.\\s?[A-Z][a-zà-ù]+"
+          ],
+          "message": "il responsabile si indica con il ruolo, non con il nome di una persona",
+          "why": "SKILL di Ivan: minimizzare i dati personali; il validatore comune non riconosce i nomi, la regola coglie titoli e iniziali."
+        }
+      ]
+    }
+  }
 }
