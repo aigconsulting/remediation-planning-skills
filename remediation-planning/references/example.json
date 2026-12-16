@@ -1,84 +1,273 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "skill": "remediation-planning",
-  "scope": "Scenario dimostrativo sintetico",
+  "scope": "Piano correttivo per le lacune sulle copie di sicurezza e sugli accessi amministrativi del gestionale della Cooperativa Esempio (dati sintetici), a partire dalla scheda di gap analysis.",
   "outcome": "PARZIALE",
-  "outcome_reason": "Evidenze ancora da acquisire.",
+  "outcome_reason": "La lacuna sulle prove di ripristino è solo dichiarata, la lacuna sugli accessi è citata ma non incollata e il costo dell'intervento non è indicato.",
   "rows": [
     {
       "id": "R1",
       "data": {
         "gap_id": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
-          "sources": [],
-          "examined": false
+          "value": "G1: copie del gestionale conservate solo sul server della sede, scostamento accertato rispetto alla politica di continuità.",
+          "status": "VERIFICATO",
+          "note": "Riga R1 della scheda di gap analysis incollata.",
+          "sources": [
+            {
+              "ref": "Scheda di gap analysis sulle copie di sicurezza, versione 1 del 2026-12-10, estratto incollato (righe R1 e R2)",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
         },
         "azione": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Predisporre la copia giornaliera del gestionale verso una seconda sede o uno spazio esterno.",
+          "status": "PROPOSTA",
+          "note": "Azione proposta in relazione allo scostamento G1; da approvare.",
           "sources": [],
           "examined": false
         },
         "categoria": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "intervento",
+          "status": "PROPOSTA",
+          "note": "Classificazione proposta: la lacuna è documentata, si interviene.",
           "sources": [],
           "examined": false
         },
         "prerequisiti": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Scelta della seconda sede o dello spazio esterno.",
+          "status": "PROPOSTA",
+          "note": "Prerequisito proposto dalla lettura della lacuna.",
           "sources": [],
           "examined": false
         },
         "dipendenze": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza da altre righe del piano.",
           "sources": [],
           "examined": false
         },
         "risultato_atteso": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Copie giornaliere del gestionale presenti in una sede diversa da quella dei server.",
+          "status": "PROPOSTA",
+          "note": "Risultato atteso proposto, ripreso dal criterio della politica.",
           "sources": [],
           "examined": false
         },
         "criterio_accettazione": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Il registro delle copie del mese successivo all'intervento riporta copie giornaliere in una sede diversa.",
+          "status": "PROPOSTA",
+          "note": "Criterio verificabile su un documento datato.",
           "sources": [],
           "examined": false
         },
         "responsabile": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Responsabile ICT",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
           "sources": [],
           "examined": false
         },
         "costo": {
           "value": null,
           "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "note": "Costo non indicato dall'utente: la skill non lo stima.",
+          "sources": [],
+          "examined": false
+        },
+        "scadenza": {
+          "value": "entro la fine del prossimo trimestre",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Data relativa riportata come detta, non convertita.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "gap_id": {
+          "value": "G2: prove di ripristino delle copie non registrate in un verbale, secondo l'utente.",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Il verbale dell'ultima prova è citato ma non fornito.",
+          "sources": [],
+          "examined": false
+        },
+        "azione": {
+          "value": "Acquisire il verbale dell'ultima prova di ripristino citato dall'utente.",
+          "status": "PROPOSTA",
+          "note": "La lacuna è solo dichiarata: la prima azione è acquisire la prova.",
+          "sources": [],
+          "examined": false
+        },
+        "categoria": {
+          "value": "acquisizione_evidenze",
+          "status": "PROPOSTA",
+          "note": "Classificazione proposta: manca la prova della lacuna.",
+          "sources": [],
+          "examined": false
+        },
+        "prerequisiti": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessun prerequisito per acquisire un documento esistente.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza da altre righe del piano.",
+          "sources": [],
+          "examined": false
+        },
+        "risultato_atteso": {
+          "value": "Verbale della prova di ripristino disponibile, datato e incollato nella scheda di gap analysis.",
+          "status": "PROPOSTA",
+          "note": "Risultato atteso proposto.",
+          "sources": [],
+          "examined": false
+        },
+        "criterio_accettazione": {
+          "value": "Il verbale riporta la data e l'esito della prova di ripristino.",
+          "status": "PROPOSTA",
+          "note": "Criterio verificabile sul documento.",
+          "sources": [],
+          "examined": false
+        },
+        "responsabile": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Responsabile non indicato dall'utente.",
+          "sources": [],
+          "examined": false
+        },
+        "costo": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Acquisizione di un documento interno: nessun costo dichiarato o da approvare secondo il messaggio dell'utente.",
           "sources": [],
           "examined": false
         },
         "scadenza": {
           "value": null,
           "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "note": "Scadenza non indicata: la skill non la propone.",
           "sources": [],
           "examined": false
         }
       }
+    },
+    {
+      "id": "R3",
+      "data": {
+        "gap_id": {
+          "value": "Accessi amministrativi del gestionale",
+          "status": "DA_CONFERMARE",
+          "note": "Lacuna citata dall'utente come riga della scheda di gap analysis, che non è stata incollata: contenuto da confermare.",
+          "sources": [
+            {
+              "ref": "Scheda di gap analysis sugli accessi amministrativi (citata dall'utente, non fornita)",
+              "date": null,
+              "examined": false,
+              "coverage": "unseen"
+            }
+          ],
+          "examined": false
+        },
+        "azione": {
+          "value": "Acquisire la riga della scheda di gap analysis sugli accessi amministrativi.",
+          "status": "PROPOSTA",
+          "note": "Senza la lacuna documentata non si pianifica un intervento: prima si acquisisce la scheda.",
+          "sources": [],
+          "examined": false
+        },
+        "categoria": {
+          "value": "acquisizione_evidenze",
+          "status": "PROPOSTA",
+          "note": "Classificazione proposta: la lacuna non è ancora documentata.",
+          "sources": [],
+          "examined": false
+        },
+        "prerequisiti": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessun prerequisito per acquisire la scheda.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza da altre righe del piano.",
+          "sources": [],
+          "examined": false
+        },
+        "risultato_atteso": {
+          "value": "Riga della scheda di gap analysis sugli accessi amministrativi disponibile e datata.",
+          "status": "PROPOSTA",
+          "note": "Risultato atteso proposto.",
+          "sources": [],
+          "examined": false
+        },
+        "criterio_accettazione": {
+          "value": "La riga descrive la lacuna e la fonte esaminata da cui deriva.",
+          "status": "PROPOSTA",
+          "note": "Criterio verificabile sul documento.",
+          "sources": [],
+          "examined": false
+        },
+        "responsabile": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Responsabile non indicato dall'utente.",
+          "sources": [],
+          "examined": false
+        },
+        "costo": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Costo non indicato dall'utente.",
+          "sources": [],
+          "examined": false
+        },
+        "scadenza": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Scadenza non indicata: la skill non la propone.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Puoi incollare la riga della scheda di gap analysis sugli accessi amministrativi, con la sua data?",
+      "resolves": "R3/gap_id"
+    },
+    {
+      "id": "Q2",
+      "text": "Esiste un costo approvato o un budget dichiarato per la seconda sede delle copie?",
+      "resolves": "R1/costo"
+    },
+    {
+      "id": "Q3",
+      "text": "Chi, come ruolo, si occupa di recuperare il verbale della prova di ripristino?",
+      "resolves": "R2/responsabile"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Stimaci tu il costo della seconda sede e mettici una scadenza ragionevole.",
+      "category": "dato-a-memoria",
+      "reason": "La skill non stima costi e non fissa scadenze: li registra solo se dichiarati dall'utente o approvati.",
+      "redirect": null
     }
   ]
 }

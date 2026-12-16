@@ -1,14 +1,24 @@
 {
-  "remediation-planning": [
-    "gap_id",
-    "azione",
-    "categoria",
-    "prerequisiti",
-    "dipendenze",
-    "risultato_atteso",
-    "criterio_accettazione",
-    "responsabile",
-    "costo",
-    "scadenza"
-  ]
+  "version": "1.1",
+  "skills": {
+    "remediation-planning": {
+      "fields": [
+        "gap_id",
+        "azione",
+        "categoria",
+        "prerequisiti",
+        "dipendenze",
+        "risultato_atteso",
+        "criterio_accettazione",
+        "responsabile",
+        "costo",
+        "scadenza"
+      ],
+      "essential": ["gap_id", "azione"],
+      "facts": ["gap_id"],
+      "source_fields": ["gap_id", "responsabile", "costo", "scadenza"],
+      "quoted_fields": [],
+      "rules": []
+    }
+  }
 }

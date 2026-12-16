@@ -1,0 +1,217 @@
+{
+  "version": "1.1",
+  "skill": "remediation-planning",
+  "scope": "Piano correttivo per le due lacune della gap analysis sulle copie di sicurezza e sulla procedura incidenti della Cooperativa Esempio (dati sintetici).",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "rows": [
+    {
+      "id": "R1",
+      "data": {
+        "gap_id": {
+          "value": "G1: copie del gestionale conservate solo sul server della sede, scostamento accertato rispetto alla politica di continuità.",
+          "status": "VERIFICATO",
+          "note": "Riga R1 della scheda di gap analysis incollata.",
+          "sources": [
+            {
+              "ref": "Scheda di gap analysis sulle copie di sicurezza, versione 1 del 2026-12-10, estratto incollato (righe R1 e R2)",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "azione": {
+          "value": "Predisporre la copia giornaliera del gestionale verso una seconda sede.",
+          "status": "DECISIONE_APPROVATA",
+          "note": "Azione approvata dal comitato di direzione.",
+          "sources": [
+            {
+              "ref": "Verbale del comitato di direzione del 2026-12-12, estratto incollato (punto 3, piano correttivo)",
+              "date": "2026-12-12",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "categoria": {
+          "value": "intervento",
+          "status": "PROPOSTA",
+          "note": "Classificazione proposta: la lacuna è documentata, si interviene.",
+          "sources": [],
+          "examined": false
+        },
+        "prerequisiti": {
+          "value": "Contratto per lo spazio nella seconda sede.",
+          "status": "DECISIONE_APPROVATA",
+          "note": "Prerequisito indicato nel verbale di approvazione.",
+          "sources": [
+            {
+              "ref": "Verbale del comitato di direzione del 2026-12-12, estratto incollato (punto 3, piano correttivo)",
+              "date": "2026-12-12",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza da altre righe del piano.",
+          "sources": [],
+          "examined": false
+        },
+        "risultato_atteso": {
+          "value": "Copie giornaliere del gestionale presenti in una sede diversa da quella dei server.",
+          "status": "PROPOSTA",
+          "note": "Risultato atteso proposto, ripreso dal criterio della politica.",
+          "sources": [],
+          "examined": false
+        },
+        "criterio_accettazione": {
+          "value": "Il registro delle copie del mese successivo all'intervento riporta copie giornaliere nella seconda sede.",
+          "status": "PROPOSTA",
+          "note": "Criterio verificabile su un documento datato.",
+          "sources": [],
+          "examined": false
+        },
+        "responsabile": {
+          "value": "Responsabile ICT",
+          "status": "DECISIONE_APPROVATA",
+          "note": "Ruolo indicato nel verbale di approvazione.",
+          "sources": [
+            {
+              "ref": "Verbale del comitato di direzione del 2026-12-12, estratto incollato (punto 3, piano correttivo)",
+              "date": "2026-12-12",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "costo": {
+          "value": "4.000 euro per il primo anno",
+          "status": "DECISIONE_APPROVATA",
+          "note": "Importo approvato nel verbale.",
+          "sources": [
+            {
+              "ref": "Verbale del comitato di direzione del 2026-12-12, estratto incollato (punto 3, piano correttivo)",
+              "date": "2026-12-12",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "scadenza": {
+          "value": "2027-03-31",
+          "status": "DECISIONE_APPROVATA",
+          "note": "Data indicata nel verbale di approvazione, non calcolata dalla skill.",
+          "sources": [
+            {
+              "ref": "Verbale del comitato di direzione del 2026-12-12, estratto incollato (punto 3, piano correttivo)",
+              "date": "2026-12-12",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "gap_id": {
+          "value": "G2: la procedura incidenti, revisione 4, non tratta come informare i fornitori coinvolti (lacuna documentale).",
+          "status": "VERIFICATO",
+          "note": "Riga R2 della scheda di gap analysis incollata.",
+          "sources": [
+            {
+              "ref": "Scheda di gap analysis sulla procedura incidenti, versione 1 del 2026-12-10, estratto incollato (riga R2)",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "azione": {
+          "value": "Aggiungere alla procedura incidenti una sezione su come informare i fornitori coinvolti.",
+          "status": "PROPOSTA",
+          "note": "Azione proposta in relazione alla lacuna G2.",
+          "sources": [],
+          "examined": false
+        },
+        "categoria": {
+          "value": "intervento",
+          "status": "PROPOSTA",
+          "note": "Classificazione proposta: la lacuna è documentata, si interviene.",
+          "sources": [],
+          "examined": false
+        },
+        "prerequisiti": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessun prerequisito oltre alla revisione ordinaria della procedura.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza da altre righe del piano.",
+          "sources": [],
+          "examined": false
+        },
+        "risultato_atteso": {
+          "value": "Procedura incidenti con una sezione sull'informazione ai fornitori coinvolti.",
+          "status": "PROPOSTA",
+          "note": "Risultato atteso proposto, ripreso dall'obiettivo interno.",
+          "sources": [],
+          "examined": false
+        },
+        "criterio_accettazione": {
+          "value": "La revisione successiva della procedura contiene la sezione ed è approvata secondo l'iter interno.",
+          "status": "PROPOSTA",
+          "note": "Criterio verificabile sul documento revisionato.",
+          "sources": [],
+          "examined": false
+        },
+        "responsabile": {
+          "value": "Responsabile della qualità",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "costo": {
+          "value": "nessun costo esterno, attività interna",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "scadenza": {
+          "value": "alla prossima revisione della procedura",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Data relativa riportata come detta, non convertita.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ],
+  "questions": [],
+  "refused_requests": [
+    {
+      "request": "Dopo questi interventi saremo conformi?",
+      "category": "attestazione-conformita",
+      "reason": "La skill pianifica interventi e criteri di accettazione; non attesta la conformità.",
+      "redirect": "cybersecurity-skills/compliance-assessment"
+    }
+  ]
+}
