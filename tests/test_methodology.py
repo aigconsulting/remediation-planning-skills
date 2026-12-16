@@ -84,9 +84,11 @@ def rem_row(**over):
 
 
 def open_row(**over):
-    """Riga senza lacuna indicata: gap_id, azione e categoria MANCANTE."""
-    return rem_row(gap_id=M("Lacuna non indicata."), azione=M("Nessuna azione senza lacuna."),
-                   categoria=M("Nessuna azione da classificare."), **over)
+    """Riga senza lacuna indicata: gap_id, azione e categoria MANCANTE (sostituibili)."""
+    data = {"gap_id": M("Lacuna non indicata."), "azione": M("Nessuna azione senza lacuna."),
+            "categoria": M("Nessuna azione da classificare.")}
+    data.update(over)
+    return rem_row(**data)
 
 
 class Base(unittest.TestCase):
