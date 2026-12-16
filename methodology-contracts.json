@@ -1,0 +1,14 @@
+{
+  "remediation-planning": [
+    "gap_id",
+    "azione",
+    "categoria",
+    "prerequisiti",
+    "dipendenze",
+    "risultato_atteso",
+    "criterio_accettazione",
+    "responsabile",
+    "costo",
+    "scadenza"
+  ]
+}
