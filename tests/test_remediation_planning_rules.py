@@ -139,6 +139,15 @@ class RemediationDomainTests(Base):
         self.ok(self.one(scadenza=D("entro 3 mesi")))
         self.bad(self.one(scadenza=P("entro 3 mesi")), "RP1")
 
+    def test_rp13_no_message_date_in_notes(self):
+        """Prova cieca 1, tema 8: la data del messaggio non entra nelle note."""
+        self.bad(self.one(responsabile=D("Responsabile ICT", "Dichiarato dall'utente nel messaggio del 2026-12-16.")), "RP13")
+        self.bad(self.one(scadenza=D("entro fine trimestre", "Indicata nel messaggio dell'utente del 2026-12-16.")), "RP13")
+        self.ok(self.one(responsabile=D("Responsabile ICT", "Dichiarato dall'utente nel messaggio.")))
+        self.ok(self.partial(proof_row(D("G2: copie solo in sede, secondo l'utente.",
+                                         "Dichiarato dall'utente; registro del 2026-11-30 citato, non fornito."))))
+        self.ok(self.one(scadenza=approved("entro il 31/03/2027")))
+
 
 if __name__ == "__main__":
     unittest.main()
