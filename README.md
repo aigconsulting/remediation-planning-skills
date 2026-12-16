@@ -10,7 +10,7 @@ Catalogo di 1 skill per pianificare azioni di remediation e piani correttivi col
 | --- | --- |
 | [`remediation-planning`](remediation-planning/SKILL.md) | Scheda di piano per lacuna: lacuna di riferimento (`gap_id`), azione, categoria (`acquisizione_evidenze`, `verifica`, `intervento`), prerequisiti, dipendenze, risultato atteso, criterio di accettazione, responsabile, costo e scadenza, con stato e fonte per ogni campo; prima la prova se la lacuna non è verificata; responsabile, costo e scadenza solo dichiarati o approvati |
 
-La skill è autonoma: non richiede altre skill. Le sovrapposizioni sono dichiarate come rinvio testuale per nome: individuazione delle lacune in `gap-analysis-skills/gap-analysis`, rapporto in `report-generation-skills/report-generation`, valutazione e priorità dei rischi in `risk-management-skills/risk-assessment`, applicabilità di requisiti normativi in `cybersecurity-skills/compliance-assessment`.
+La skill è autonoma: non richiede altre skill. Le sovrapposizioni sono dichiarate come rinvio testuale per nome: individuazione delle lacune in `gap-analysis-skills/gap-analysis`, rapporto in `report-generation-skills/report-generation`, valutazione e priorità dei rischi in `risk-management-skills/risk-assessment`, applicabilità di requisiti normativi in `cybersecurity-skills/compliance-assessment`, misure di sicurezza NIS2 in `cybersecurity-skills/nis2-security-measures`.
 
 ## Validatore
 
