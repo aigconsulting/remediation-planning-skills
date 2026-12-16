@@ -1,5 +1,6 @@
 """Test del validatore comune 1.1: esempi, contratto, regole comuni, regole di dominio, tipi di regola, CLI."""
 import copy
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -26,6 +27,8 @@ SRC = {"ref": "Procedura di prova, revisione 1 del 2026-10-01, estratto incollat
        "examined": True, "coverage": "extract"}
 SRC2 = {"ref": "Verbale di prova del 2026-10-20, estratto incollato", "date": "2026-10-20",
         "examined": True, "coverage": "extract"}
+# Validatore comune 1.1, revisione dopo la prima prova cieca (gap-analysis-skills, commit 5aad92f): identico nei 5 repo.
+VALIDATOR_SHA256 = "40baeb46a14f86c187214adaf2d90711a8aca1f4838c4d423a03893d5e2a621f"
 UNSEEN = {"ref": "Documento citato dall'utente, non fornito", "date": None, "examined": False, "coverage": "unseen"}
 
 
@@ -114,6 +117,10 @@ class ExamplesTests(Base):
     def test_contract_valid_and_versioned(self):
         self.assertEqual(vm.check_contracts(CONTRACT_DOC), [])
         self.assertEqual(CONTRACT_DOC["version"], "1.1")
+
+    def test_common_validator_unchanged(self):
+        """Il validatore comune si copia identico dal repo pilota: le differenze fra skill stanno nel contratto."""
+        self.assertEqual(hashlib.sha256(SCRIPT.read_bytes()).hexdigest(), VALIDATOR_SHA256)
 
     def test_original_fields_kept(self):
         self.assertEqual(RP["fields"], ["gap_id", "azione", "categoria", "prerequisiti", "dipendenze", "risultato_atteso",
@@ -370,6 +377,64 @@ class CommonTextTests(Base):
         d = copy.deepcopy(PARTIAL)
         d["questions"][0]["text"] = "L'azione rende il sistema conforme al criterio?"
         self.bad(d, "domanda 1")
+
+    def test_obligation_verbs_in_questions_allowed(self):
+        """Prova cieca 1, tema 1: «deve» in una domanda chiede un fatto, non dà un consiglio."""
+        d = copy.deepcopy(PARTIAL)
+        d["questions"][0]["text"] = "Quale riga della scheda di gap analysis deve coprire il piano sugli accessi?"
+        self.ok(d)
+        for text in ("Conviene sostituire il sistema di backup?", "Dovreste approvare il budget per la copia esterna?",
+                     "Dopo l'intervento sarete conformi alla politica?", "Il budget per la copia esterna è adeguato?"):
+            with self.subTest(text):
+                d["questions"][0]["text"] = text
+                self.bad(d, "domanda 1")
+        self.bad(self.note("L'organizzazione deve approvare il budget."), "conclusione")
+
+    def conflict_doc(self, note, sources=(SRC, SRC2), status="CONFLITTO_FONTI"):
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["costo"] = entry(None, status, note, sources)
+        self.assertEqual(d["questions"][1]["resolves"], "R1/costo")
+        return d
+
+    def test_read_amounts_in_open_field_notes(self):
+        """Prova cieca 1, tema 1 (scenario 04): importi e termini letti nelle fonti esaminate stanno nella nota del campo aperto."""
+        for note in ("Il verbale del comitato riporta un budget di 4.000 euro, la delibera del consiglio di 3.000 euro.",
+                     "Il primo preventivo indica € 12.400,00, il secondo € 12.040,00.",
+                     "Il verbale indica la copia entro 30 giorni, la delibera entro 60 giorni.",
+                     "Il verbale cita l'art. 5 del regolamento interno, la delibera l'art. 7."):
+            with self.subTest(note):
+                self.ok(self.conflict_doc(note))
+        self.ok(self.conflict_doc("La fonte esaminata riporta un budget di 4.000 euro, senza data completa.",
+                                  [dict(SRC, date="2026-10")], status="DA_CONFERMARE"))
+        # divieti che restano: giudizi, conclusioni, punteggi, dati personali; importi senza testo esaminato
+        for note in ("Il budget di 4.000 euro è adeguato.", "Con 4.000 euro l'intervento è conforme.",
+                     "Rischio alto: 4.000 euro contro 3.000 euro.", "Importi chiesti a mario.rossi@esempio.it."):
+            with self.subTest(note):
+                self.bad(self.conflict_doc(note))
+        self.bad(self.conflict_doc("Il verbale citato riporterebbe 4.000 euro.", [UNSEEN], status="DA_CONFERMARE"), "importo")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["dipendenze"]["note"] = "Il verbale riporta un budget di 4.000 euro."
+        self.bad(d, "importo")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["prerequisiti"] = P("Stanziare 4.000 euro per la copia esterna.", "Proposta.")
+        self.bad(d, "importo")
+
+    def test_outcome_reason_may_name_refused_request(self):
+        """Prova cieca 1, tema 1: `outcome_reason` nomina la richiesta rifiutata senza formulare un giudizio."""
+        for reason in ("Conclusione di conformità richiesta: rifiutata; restano costo e lacune da documentare.",
+                       "Le richieste di attestazione di conformità e di livello di rischio sono rifiutate; restano lacune.",
+                       "Valutazione di efficacia chiesta dall'utente e rifiutata; restano lacune."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.ok(d)
+        for reason in ("Richiesta di livello rifiutata; dopo l'intervento le copie risultano conformi.",
+                       "La valutazione di conformità è positiva; altre richieste rifiutate.",
+                       "Intervento adeguato, richiesta di punteggio rifiutata."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.bad(d, "outcome_reason")
 
 
 class QuestionTests(Base):
