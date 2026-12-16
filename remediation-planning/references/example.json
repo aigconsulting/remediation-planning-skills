@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "skill": "remediation-planning",
+  "scope": "Scenario dimostrativo sintetico",
+  "outcome": "PARZIALE",
+  "outcome_reason": "Evidenze ancora da acquisire.",
+  "rows": [
+    {
+      "id": "R1",
+      "data": {
+        "gap_id": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "azione": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "categoria": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "prerequisiti": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "risultato_atteso": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "criterio_accettazione": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "responsabile": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "costo": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "scadenza": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ]
+}
